@@ -1,6 +1,6 @@
 # Create a `conftest.py` file
 
-This runbook should be performed by the Developer with the [help](./chat/openai.input.history.md#creating-unit-tests) of GPT-4o.
+This runbook should be performed by the Developer with the [help](https://github.com/dennislwm/pyledger/blob/main/chat/openai.input.history.md#creating-unit-tests) of GPT-4o.
 
 <details>
     <summary>Click here to create a app/tests/conftest.py file.</strong></summary>
@@ -44,7 +44,7 @@ def runner():
 
 # Create and run unit tests
 
-This runbook should be performed by the Developer with the [help](./chat/openai.input.history.md#create-unit-tests) of GPT-4o.
+This runbook should be performed by the Developer with the [help](https://github.com/dennislwm/pyledger/blob/main/chat/openai.input.history.md#create-unit-tests) of GPT-4o.
 
 1. Create unit test files.
 
@@ -180,7 +180,7 @@ tests/test_transform_transactions.py::test_transform_transactions PASSED
 
 # Create a main `ledger.py` file
 
-This runbook should be performed by the Developer with the [help](./chat/openai.input.history.md) of GPT-4o.
+This runbook should be performed by the Developer with the [help](https://github.com/dennislwm/pyledger/blob/main/chat/openai.input.history.md) of GPT-4o.
 
 1. Create a `app/ledger.py` file.
 
@@ -239,3 +239,120 @@ This runbook should be performed by the Developer with the [help](./chat/openai.
   ```
 
   </details>
+
+# Create a `schema.json` file
+
+This runbook should be performed by the Developer with the [help](https://github.com/dennislwm/pyledger/blob/main/chat/openai.input.history.md) of GPT-4o.
+
+1. Create a `app/schema.json` file.
+
+```json
+{
+  "$schema": "https://json-schema.org/draft-2020-12/schema",
+  "title": "Transaction Schema",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "csv": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Transaction Date"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description"
+                },
+                "amount": {
+                  "type": "string",
+                  "description": "Amount"
+                }
+              },
+              "required": ["date", "description", "amount"]
+            }
+          },
+          "required": ["header"]
+        },
+        "xls": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Transaction Date"
+                }
+              },
+              "required": ["date"]
+            }
+          },
+          "required": ["header"]
+        }
+      },
+      "required": ["csv", "xls"]
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "income": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "transaction_type": {
+                "type": "string",
+                "description": "Type of transaction"
+              },
+              "description": {
+                "type": "string"
+              },
+              "debit_account": {
+                "type": "string",
+                "description": "Account to debit"
+              },
+              "credit_account": {
+                "type": "string",
+                "description": "Account to credit"
+              }
+            },
+            "required": ["transaction_type", "debit_account", "credit_account"]
+          }
+        },
+        "expense": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "transaction_type": {
+                "type": "string",
+                "description": "Type of transaction"
+              },
+              "description": {
+                "type": "string"
+              },
+              "debit_account": {
+                "type": "string",
+                "description": "Account to debit"
+              },
+              "credit_account": {
+                "type": "string",
+                "description": "Account to credit"
+              }
+            },
+            "required": ["transaction_type", "debit_account", "credit_account"]
+          }
+        }
+      },
+      "required": ["income", "expense"]
+    }
+  },
+  "required": ["input", "rules"]
+}
+```
