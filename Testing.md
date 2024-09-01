@@ -15,6 +15,12 @@
 4. **Test with missing date values**: Attempt to sort transactions that has a missing date value to check that an appropriate error is raised, typically a `TypeError`.
 5. **Test empty DataFrame**: Ensure that the method handles an empty DataFrame without errors.
 
+## Test cases for the `CsvProcessor.load_input_file` method
+
+1. **Test valid CSV file loading**: Verify that a valid CSV file is loaded into a DataFrame without errors.
+2. **Test non-existent file**: Ensure that the method raises a `FileNotFoundError` when the provided file path does not exist.
+3. **Test empty CSV file**: Check behavior when an empty CSV file is provided, verifying that it returns an empty DataFrame.
+
 ## Test cases for the `main` function
 
 1. **Test that an error is raised for unsupported file formats**: Ensure that the appropriate error is generated when an unsupported file format is given.
