@@ -15,6 +15,14 @@
 4. **Test with missing date values**: Attempt to sort transactions that has a missing date value to check that an appropriate error is raised, typically a `TypeError`.
 5. **Test empty DataFrame**: Ensure that the method handles an empty DataFrame without errors.
 
+## Test cases for the `BaseProcessor.transform_transactions` method
+
+1. **Basic functionality**: Test the transformation of a basic transaction.
+2. **No matching rules**: When there are no applicable rules for a given transaction.
+3. **Negative amounts**: When transactions have negative amounts categorized as expenses.
+4. **Empty data**: Providing an empty DataFrame to ensure it handles this gracefully.
+5. **Different date formats**: Checking how it handles varying date formats.
+
 ## Test cases for the `CsvProcessor.load_input_file` method
 
 1. **Test valid CSV file loading**: Verify that a valid CSV file is loaded into a DataFrame without errors.
