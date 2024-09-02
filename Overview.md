@@ -48,3 +48,32 @@ gantt
     Processor.transform_transactions    : code8, after code7, 100ms
     file.write                          : after code8, 100ms
 ```
+
+# Understanding the JSON Schema
+
+The `schema.json` outlines the following structure for the `rules.yaml` file:
+
+* **input**: Contains specifications for input data formats (CSV/XLS).
+  * `csv`: Specifies a header structure for CSV files.
+  * `xls`: Specifies a header structure and sheet information for Excel files.
+
+* **output**: Specifies the output settings.
+  * `path`: The file path for saving the output. If empty, output to terminal.
+  * `amount`: An object containing an optional `prefix` for the amount (default: `$`).
+
+* **rules**: Contains two main arrays: `income` and `expense`.
+  * Each array consists of transaction objects that outline transaction details.
+
+## Key Definitions
+
+* **header**:
+  * Contains fields: `date`, `description`, `amount`, `deposit`, `withdraw`.
+
+* **sheet**:
+  * Specifies the starting row for Excel sheets (default: `1`).
+
+* **transaction**:
+  * Contains required fields: `transaction_type`, `debit_account`, `credit_account`.
+    * `transaction_type`: a regex string used to match the input file description field.
+  * Contains optional field: `description`.
+    * if not specified, the input file description value is used as `description`.
