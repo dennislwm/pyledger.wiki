@@ -2,16 +2,16 @@
 
 This project uses several methods and products to optimize your workflow.
 
-* Use a version control system (**GitHub**) to track your changes and collaborate with others.
-* Use a cloud LLM (**ChatGPT**) to facilitate shaping and writing playbook and runbooks.
-* Use a diagram as code tool (**Mermaid**) to draw any system design or diagram.
-* Use a Python LLM-enabled CLI (**Aider.chat**) to facilitate coding.
-* Use a VS Code LLM-enabled extension (**Pythagora**) to facilitate coding.
-* Use a build tool (**Makefile**) to automate your build tasks.
-* Use a package manager (**pipenv**) to manage your dependencies.
-* Use a testing framework (**pytest**) to automate your testing.
-* Use a linter (**check-jsonschema**) to lint the rules YAML file.
-* Use a containerization platform (**Docker**) to run your application in any environment.
+* [X] Use a version control system (**GitHub**) to track your changes and collaborate with others.
+* [X] Use a cloud LLM (**ChatGPT**) to facilitate shaping and writing playbook and runbooks.
+* [X] Use a diagram as code tool (**Mermaid**) to draw any system design or diagram.
+* [X] Use a Python LLM-enabled CLI (**Aider.chat**) to facilitate coding.
+* [X] Use a build tool (**Makefile**) to automate your build tasks.
+* [X] Use a package manager (**pipenv**) to manage your dependencies.
+* [X] Use a testing framework (**pytest**) to automate your testing.
+* [X] Use a linter (**check-jsonschema**) to lint the rules YAML file.
+* [X] Use a pre-commit hook (**pre-commit**) to lint and test changes on a `git commit`.
+* [ ] Use a containerization platform (**Docker**) to run your application in any environment.
 
 # Roadmap
 
@@ -19,12 +19,12 @@ This project has the following tasks planned for its roadmap:
 
 ## Feature
 
-* Add `output.amount.prefix` to allow customisable prefix for the output amount, e.g. `$`.
-* Add `output.filename` to allow customisable output filename, e.g. `output.txt`.
+* [X] Add `output.amount.prefix` to allow customisable prefix for the output amount, e.g. `$`.
+* [X] Add `output.filename` to allow customisable output filename, e.g. `output.txt`.
 
 ## Fix
 
-* Replace any special characters and UPPER case letters within `description` with spaces and small case letters.
+* [X] Replace any special characters and UPPER case letters within `description` with spaces and small case letters.
 
 # Trace Python Main Application
 
